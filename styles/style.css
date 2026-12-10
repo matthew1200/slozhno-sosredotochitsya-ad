@@ -15,7 +15,6 @@
 .decorated-zone {
   position: relative;
   min-block-size: 668px;
-  block-size: 100vh;
   block-size: 100svh;
   padding: var(--edge);
 }
@@ -218,15 +217,15 @@
   }
 
   .section_split {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   .section_split .section__cards {
-    grid-column: span 2;
+    grid-column: 2;
   }
 
   .section_factors .section__title {
-    max-inline-size: calc((100% - 40px) / 3);
+    max-inline-size: calc((100% - 20px) / 3);
   }
 
   .gallery__grid {
@@ -237,11 +236,26 @@
       'tape street street';
   }
 
-  .gallery__image_sunset { grid-area: sunset; }
-  .gallery__image_ice-cream { grid-area: ice-cream; }
-  .gallery__image_tape { grid-area: tape; }
-  .gallery__image_books { grid-area: books; }
-  .gallery__image_street { grid-area: street; }
+  .gallery__image_sunset {
+    grid-area: sunset;
+  }
+
+  .gallery__image_ice-cream {
+    grid-area: ice-cream;
+  }
+
+  .gallery__image_tape {
+    grid-area: tape;
+  }
+
+  .gallery__image_books {
+    grid-area: books;
+  }
+
+  .gallery__image_street {
+    grid-area: street;
+  }
+
 }
 
 @media (width >= 1024px) {
@@ -254,7 +268,16 @@
     flex-direction: row;
   }
 
+  .section_split,
   .section_factors .section__cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section_split .section__cards {
+    grid-column: 2 / -1;
+  }
+
+  .section_factors .section__title {
+    max-inline-size: calc((100% - 40px) / 3);
   }
 }
