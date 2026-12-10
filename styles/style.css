@@ -83,7 +83,7 @@
   display: block;
   min-inline-size: 70px;
   border: 1px solid transparent;
-  padding: 1px 12px 3px;
+  padding: 2px 12px 4px;
   color: var(--control-color);
   line-height: 18px;
   text-transform: lowercase;
